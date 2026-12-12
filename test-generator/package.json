@@ -1,0 +1,42 @@
+{
+  "name": "test-generator",
+  "version": "1.0.0",
+  "description": "Generated using KH-NODE Framework",
+  "private": true,
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "kh-node": "file:..",
+    "bcryptjs": "^3.0.0",
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
+    "exceljs": "^4.4.0",
+    "express": "^5.0.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.0",
+    "mysql2": "^3.26.6",
+    "node-cron": "^4.0.0",
+    "nodemailer": "^7.0.0",
+    "redis": "^5.0.0",
+    "sequelize": "^6.37.8",
+    "socket.io": "^4.8.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0",
+    "winston": "^3.0.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "projectName": "test-generator",
+  "language": "javascript",
+  "database": "mysql",
+  "orm": "sequelize",
+  "features": [
+    "jwt",
+    "swagger",
+    "socket",
+    "redis",
+    "cron",
+    "mailer",
+    "excel",
+    "upload",
+    "encryption",
+    "testing",
+    "docker"
+  ],
+  "rbac": true,
+  "logger": "winston"
+}

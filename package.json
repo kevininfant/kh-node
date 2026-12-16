@@ -1,6 +1,6 @@
 {
-  "name": "kh-node",
-  "version": "1.0.0",
+  "name": "@kevinrio/kh-node",
+  "version": "1.0.1",
   "description": "KH Node - Custom Node.js MVC Framework with CLI Generator",
   "main": "src/index.js",
   "type": "commonjs",
@@ -34,7 +34,10 @@
   ],
   "author": "Kevin G",
   "license": "UNLICENSED",
-  "private": true,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },

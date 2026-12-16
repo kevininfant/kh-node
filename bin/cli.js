@@ -143,7 +143,10 @@ for (const command of program.commands)
 require('../src/cli/resource').register(program);
 require('../src/cli/tools')(program);
 // Execute CLI Commands
-program.parseAsync(process.argv).catch((err) => {
+const openWizard = process.argv.length === 2 && process.stdin.isTTY && !process.env.CI;
+const args = openWizard ? [...process.argv, 'new'] : process.argv;
+
+program.parseAsync(args).catch((err) => {
     console.error(chalk.red(err.message));
     process.exitCode = 1;
 });

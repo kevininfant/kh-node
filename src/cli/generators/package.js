@@ -1,6 +1,7 @@
 const fs = require('fs-extra');
 const path = require('node:path');
 const chalk = require('chalk');
+const frameworkPackage = require('../../../package.json');
 
 async function generatePackage(config, projectPath) {
     const features = config.features || [];
@@ -8,6 +9,7 @@ async function generatePackage(config, projectPath) {
     const isTypeScript = config.language === 'typescript';
 
     const extension = isTypeScript ? 'ts' : 'js';
+    const frameworkRoot = path.resolve(__dirname, '../../..');
 
     if (features.includes('docker')) {
         const target = path.join(projectPath, 'kh-node.tgz');
@@ -21,27 +23,31 @@ async function generatePackage(config, projectPath) {
                 fs.constants.COPYFILE_EXCL,
             );
         } else if (!config.framework) {
-            const cwd = path.resolve(__dirname, '../../..');
             const output = require('node:child_process').execFileSync(
                 'npm',
                 [
                     'pack',
                     '--ignore-scripts',
-                    '--json',
+                    '--silent',
                     '--pack-destination',
                     projectPath,
                 ],
-                { cwd, encoding: 'utf8' },
+                { cwd: frameworkRoot, encoding: 'utf8' },
             );
-            const [tar] = JSON.parse(output);
-            await fs.rename(path.join(projectPath, tar.filename), target);
+            await fs.rename(path.join(projectPath, output.trim()), target);
         }
         if (await fs.pathExists(target))
             config.framework = 'file:./kh-node.tgz';
     }
+    // npm excludes package-lock.json from the published framework tarball.
+    const fromCheckout = await fs.pathExists(
+        path.join(frameworkRoot, 'package-lock.json'),
+    );
+    const defaultFramework = fromCheckout
+        ? 'file:' + frameworkRoot
+        : `npm:${frameworkPackage.name}@${frameworkPackage.version}`;
     const dependencies = {
-        'kh-node':
-            config.framework || 'file:' + path.resolve(__dirname, '../../..'),
+        'kh-node': config.framework || defaultFramework,
         express: '^5.0.0',
         cors: '^2.8.5',
         dotenv: '^17.0.0',

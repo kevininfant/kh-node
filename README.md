@@ -1,6 +1,6 @@
 # KH-NODE
 
-KH-NODE is an Express MVC framework and command-line project generator by Kevin G. It scaffolds JavaScript or TypeScript REST APIs with a consistent structure for routes, controllers, services, models, and validation. Start with a database-free app or add a database, authentication, background jobs, and deployment tooling as your project grows.
+KH-NODE is an Express MVC framework and command-line project generator by KH. It scaffolds JavaScript or TypeScript REST APIs with a consistent structure for routes, controllers, services, models, and validation. Start with a database-free app or add a database, authentication, background jobs, and deployment tooling as your project grows.
 
 [Quick start](#quick-start) · [Product API](#build-a-database-backed-product-api) · [Optional features](#customize-a-project) · [Testing and deployment](#test-and-deploy) · [Roadmap](#roadmap)
 
@@ -47,7 +47,7 @@ npm ci
 node bin/cli.js new hello --non-interactive --features swagger,testing --install
 ```
 
-Choose one of the two commands. The generator expects a new directory and a lowercase project name. Projects generated from the checkout reference that checkout by default. To install the framework from a local archive, pass `--framework file:/absolute/path/kevinrio-kh-node-1.0.1.tgz`.
+Choose one of the two commands. The generator expects a new directory and a lowercase project name. Projects generated from the checkout reference that checkout by default. To install the framework from a local archive, pass `--framework file:/absolute/path/kevinrio-kh-node-1.0.0.tgz`.
 
 ### 3. Check configuration
 
